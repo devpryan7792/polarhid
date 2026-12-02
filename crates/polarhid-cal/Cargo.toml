@@ -1,0 +1,20 @@
+[package]
+name = "polarhid-cal"
+description = "Interactive 2D mouse kinematics calibrator, blind A/B validator, and report analyzer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+clap.workspace = true
+polarhid-core.workspace = true
+polarhid-daemon.workspace = true
+softbuffer.workspace = true
+tiny-skia.workspace = true
+winit.workspace = true
+
+[lints]
+workspace = true

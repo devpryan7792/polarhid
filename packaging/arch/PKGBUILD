@@ -1,0 +1,47 @@
+# Maintainer: Pradyumn Jha <devpryan7792@users.noreply.github.com>
+pkgname=polarhid
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Mouse kinematics analyzer, wrist-tilt calibrator, and sub-compositor polar sensitivity filter"
+arch=('x86_64')
+url="https://github.com/devpryan7792/polarhid"
+license=('MIT')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo')
+optdepends=(
+  'wayland: interactive calibrator under Wayland'
+  'libx11: interactive calibrator under X11'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release --workspace
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo test --frozen --workspace
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 "target/release/polarhidd" "$pkgdir/usr/bin/polarhidd"
+  install -Dm755 "target/release/polarhid" "$pkgdir/usr/bin/polarhid"
+  install -Dm755 "target/release/polarhid-cal" "$pkgdir/usr/bin/polarhid-cal"
+  install -Dm644 "packaging/udev/99-polarhid.rules" "$pkgdir/usr/lib/udev/rules.d/99-polarhid.rules"
+  install -Dm644 "packaging/systemd/polarhidd.service" "$pkgdir/usr/lib/systemd/user/polarhidd.service"
+  sed -i 's|%h/.local/bin/polarhidd|/usr/bin/polarhidd|' "$pkgdir/usr/lib/systemd/user/polarhidd.service"
+  install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

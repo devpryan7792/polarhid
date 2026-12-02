@@ -1,0 +1,2 @@
+# Allow users in the `input` group to create virtual pointer devices via /dev/uinput
+KERNEL=="uinput", SUBSYSTEM=="misc", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"

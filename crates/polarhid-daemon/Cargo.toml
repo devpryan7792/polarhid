@@ -1,0 +1,23 @@
+[package]
+name = "polarhid-daemon"
+description = "Sub-compositor Linux evdev/uinput daemon and control CLI for polarhid"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+clap.workspace = true
+libc.workspace = true
+polarhid-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+signal-hook.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true
